@@ -8,8 +8,8 @@ This repository is the public marketing website for **Hoidio**, a medication org
 - `.nojekyll` is present, so every file in the repo is published as is. `CNAME` must stay `hoidio.com`.
 - One shared stylesheet: `styles.css`. Reuse its existing classes and CSS variables before adding new ones. New CSS goes into `styles.css`, never inline `<style>` blocks or `style=""` attributes.
 - Icons are inline SVG (24×24 viewBox, `stroke="currentColor"`, `stroke-width="2"`, round caps and joins, `aria-hidden="true"`). Follow the same pattern for new icons.
-- The only script on the site is the small tab switcher at the bottom of each `index.html`. Keep scripts minimal and vanilla.
-- No analytics, trackers, cookies, cookie banners, external widgets or new third-party requests. The site promises "no tracking". The only external resource is Google Fonts.
+- Scripts on the site: the small tab switcher at the bottom of each `index.html`, `notify.js` (iPhone launch sign-up form and Google Play campaign tags, home pages only), and `ga.js` (Google Analytics) in every page's `<head>`. Keep scripts minimal and vanilla.
+- Website statistics: Google Analytics 4 (`G-91C7M618EW`) in **cookieless mode only** (decided by Ahmed, 23 Nov 2026): `analytics_storage`, ad storage and all other consent types stay `denied`, Google signals and ad personalisation off. Never set cookies or local storage, never add a cookie banner, other trackers, pixels, external widgets or new third-party requests. The only external resources are Google Analytics and, only when a visitor submits it, the iPhone launch sign-up form (`notify.js`), which sends to Hoidio's own Supabase project (EU – Frankfurt, table `launch_signups`, insert-only public key; agreed by Heba and Ahmed, 25 Nov 2026). Fonts are self-hosted in `/fonts/` (`fonts.css`, Arabic pages `fonts-ar.css`, same files as Google Fonts) and the main ones are preloaded in each page's `<head>`; don't load Google Fonts again. The privacy policy (EN + FI, section 5 "Website statistics") describes this; update it if the setup changes.
 
 ## Files and languages
 
@@ -42,10 +42,10 @@ This repository is the public marketing website for **Hoidio**, a medication org
   - The full health record when the person allows it: visits, side effects and measurements
 - Price: **€4.99 per month or €49.99 per year**, VAT included. Every new caregiver starts with a **14-day free trial**; after it, a paid plan is needed to keep following.
 - Bought in the app through the App Store or Google Play. Renews automatically; cancel in the Apple or Google account settings at least 24 hours before the period ends. Deleting the app does not cancel it.
-- The apps are in the stores. The home pages link to them in the hero and the FAQ: App Store https://apps.apple.com/app/id6831315840 and Google Play https://play.google.com/store/apps/details?id=com.hoidio.app. Use these exact addresses.
+- **Android is live** on Google Play: https://play.google.com/store/apps/details?id=com.hoidio.app. **iPhone is not in the App Store yet**: keep "coming soon" for iPhone and never add an App Store link or "available now" for iPhone until Apple has approved and released the app (then use https://apps.apple.com/app/id6831315840).
 - App languages: Finnish, Swedish, English, Arabic. Users must be 18 or over.
 - Data is stored in the EU (Frankfurt). No ads, no tracking, never sold.
-- Company line (footer): `© 2026 Laryngology Courses Oy (HLC-International), Espoo, Finland`. Do not change it.
+- Company name: write **HLC-International** (the auxiliary business name, aputoiminimi, of Laryngology Courses Oy). Footer: `© 2026 HLC-International, Espoo, Finland` (Finnish pages: `…, Espoo`). Never add "Oy" to HLC-International. Terms and privacy keep the legal company and Business ID 3421195-7 next to it (e.g. "HLC-International, an auxiliary business name of Laryngology Courses Oy"). Do not change this without Ahmed or Heba.
 
 ## Writing rules
 
