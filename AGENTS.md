@@ -45,7 +45,7 @@ This repository is the public marketing website for **Hoidio**, a medication org
 - Bought in the app through the App Store or Google Play. Renews automatically; cancel in the Apple or Google account settings at least 24 hours before the period ends. Deleting the app does not cancel it.
 - Hoidio is live on both stores: App Store https://apps.apple.com/app/hoidio/id6831315840 (iPhone, since 1 Dec 2026) and Google Play https://play.google.com/store/apps/details?id=com.hoidio.app (Android).
 - App languages: Finnish, Swedish, English, Arabic. Users must be 18 or over.
-- Data is stored in the EU (Frankfurt). No ads, no tracking, never sold.
+- Data is stored in the EU (Frankfurt). No ads and no tracking in the app, never sold.
 - Company name: write **HLC-International** (the auxiliary business name, aputoiminimi, of Laryngology Courses Oy). Footer: `© 2026 HLC-International, Espoo, Finland` (Finnish pages: `…, Espoo`). Never add "Oy" to HLC-International. Terms and privacy keep the legal company and Business ID 3421195-7 next to it (e.g. "HLC-International, an auxiliary business name of Laryngology Courses Oy"). Do not change this without Ahmed or Heba.
 
 ## Writing rules
