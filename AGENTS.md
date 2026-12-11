@@ -21,6 +21,7 @@ This repository is the public marketing website for **Hoidio**, a medication org
 | Privacy policy | `privacy.html` | `fi/tietosuoja.html` | – | – |
 | Support | `support.html` | – | – | – |
 | Not found | `404.html` | – | – | – |
+| Download link for ads | – | – | – | `ar/get/index.html` (with `store-link.js`: iPhone goes to the App Store, Android to Google Play, others see both buttons; `noindex`) |
 
 - **English is the reference.** Any content change to a home page must be made in all four home pages (`index.html`, `fi/index.html`, `sv/index.html`, `ar/index.html`), and any change to terms or privacy in both the English and the Finnish version. Keep the same section order and classes across languages.
 - Section ids differ by language and must stay as they are: English, Swedish and Arabic use English ids (`#how`, `#faq`); Finnish uses Finnish ids (`#miten`, `#tuki`, `…-otsikko` for headings). The Finnish home page also has a longer FAQ and different nav links than the English one; keep those.
