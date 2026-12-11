@@ -145,6 +145,16 @@ h1, h2, h3 { text-wrap: balance; }
 .store svg { width: 18px; height: 18px; fill: currentColor; }
 a.store { min-height: 44px; text-decoration: none; }
 a.store:hover { background: rgba(0, 0, 0, .4); }
+/* Big download buttons at the top of the home pages. notify.js puts the visitor's own store first. */
+.get-label { margin: 0 0 14px; font-size: 18px; font-weight: 700; color: var(--on-dark); }
+.get-btn { padding: 12px 28px 12px 22px; gap: 12px; }
+.get-btn svg { width: 28px; height: 28px; fill: currentColor; }
+.get-btn:hover svg { transform: none; }
+.get-btn span { display: flex; flex-direction: column; align-items: flex-start; font-size: 21px; line-height: 1.15; }
+.get-btn small { font-size: 14px; font-weight: 700; opacity: .75; }
+.is-android .get-btn[data-store="android"], .is-ios .get-btn[data-store="ios"] { order: -1; }
+.hero-links { margin: 20px 0 0; font-size: 17px; color: var(--on-dark-soft); }
+.hero-links a { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Two phones ---------- */
 .demo { position: relative; justify-self: center; width: 100%; max-width: 480px; display: flex; align-items: flex-start; }

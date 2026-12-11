@@ -54,3 +54,13 @@ gtag('config', 'G-91C7M618EW', {
   allow_google_signals: false,
   allow_ad_personalization_signals: false
 });
+/* Count taps on App Store / Google Play buttons ("store_click"), with which store and where
+   on the page (header, hero, closing, other), so we can see where visitors stop. */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  var store = /apps\.apple\.com/.test(a.href) ? 'app_store' : /play\.google\.com/.test(a.href) ? 'google_play' : '';
+  if (!store) return;
+  var place = a.closest('[data-place]');
+  gtag('event', 'store_click', { store: store, place: place ? place.getAttribute('data-place') : 'other' });
+});
