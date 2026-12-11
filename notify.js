@@ -7,6 +7,8 @@
  *    cannot read the list.
  * 2) Google Play links carry the same campaign tags to Google Play, so Play Console
  *    can show which channel an install came from.
+ * 3) On iPhones and Android phones, puts that phone's store button first and points the
+ *    header's "Download free" button straight at it.
  * No cookies or other browser storage are used. See the privacy policy, "iPhone launch list".
  */
 (function () {
@@ -30,6 +32,18 @@
     var h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
     if (h && h !== 'hoidio.com' && h !== 'hoidio.fi') refHost = clean(h);
   } catch (e) { /* ignore */ }
+
+  // Phone type: put the visitor's own store first, and send the header's "Download free"
+  // button straight to it. (Nothing is stored; other visitors get the download section.)
+  var APP = 'https://apps.apple.com/app/hoidio/id6831315840';
+  var ua = navigator.userAgent || '';
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isIos || isAndroid) {
+    document.documentElement.classList.add(isIos ? 'is-ios' : 'is-android');
+    var cta = document.querySelector('a[data-get]');
+    if (cta) cta.href = isIos ? APP : PLAY;
+  }
 
   // Google Play links: pass the visit's campaign tags on to Play (install referrer).
   var playRef = 'utm_source=' + encodeURIComponent(utm.source || refHost || 'hoidio.com') +
